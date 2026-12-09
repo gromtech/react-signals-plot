@@ -6,8 +6,8 @@ const data = [
       { x: 2, y: 10 },
       { x: 3, y: 1 },
       { x: 4, y: 3 },
-      { x: 5, y: 7 }
-    ]
+      { x: 5, y: 7 },
+    ],
   },
   {
     id: 'EY',
@@ -16,15 +16,15 @@ const data = [
       { x: 2, y: 0 },
       { x: 3, y: 5 },
       { x: 4, y: 7 },
-      { x: 5, y: 7 }
-    ]
-  }
+      { x: 5, y: 7 },
+    ],
+  },
 ];
 
 export default {
-  data: data,
+  data,
   labels: {
     x: 'T, s',
-    y: 'EMF, V'
-  }
+    y: 'EMF, V',
+  },
 };

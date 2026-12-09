@@ -1,13 +1,10 @@
-/* eslint-env mocha */
-const chai = require('chai');
-const { compressData } = require('../../src/lib/compress');
-
-const assert = chai.assert;
+import { assert, describe, it } from 'vitest';
+import { compressData } from '../src/lib/compress.js';
 
 function getSample(x, y) {
   return {
-    x: x,
-    y: y
+    x,
+    y,
   };
 }
 

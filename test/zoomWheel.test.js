@@ -1,15 +1,13 @@
-/* eslint-env mocha */
-import chai from 'chai';
-import DefaultZoomer from '../../src/zoomers/DefaultZoomer';
+import { describe, expect, it } from 'vitest';
+import DefaultZoomer from '../src/zoomers/DefaultZoomer.js';
 
-const expect = chai.expect;
 const zoomer = new DefaultZoomer();
 
 describe('zoom-wheel', () => {
   it('should zoom-in at center point', () => {
     const orignal = {
       x: [0, 10],
-      y: [0, 10]
+      y: [0, 10],
     };
     const params = { x: 0.5, y: 0.5, value: 0.5 };
     const expected = {
@@ -17,13 +15,13 @@ describe('zoom-wheel', () => {
       y: [2.5, 7.5],
     };
     const actual = zoomer.getExtent(orignal, params);
-    expect(actual).to.deep.equal(expected);
+    expect(actual).toEqual(expected);
   });
 
   it('should zoom-out at center point', () => {
     const orignal = {
       x: [0, 10],
-      y: [0, 10]
+      y: [0, 10],
     };
     const params = { x: 0.5, y: 0.5, value: 2 };
     const expected = {
@@ -31,6 +29,6 @@ describe('zoom-wheel', () => {
       y: [-5, 15],
     };
     const actual = zoomer.getExtent(orignal, params);
-    expect(actual).to.deep.equal(expected);
+    expect(actual).toEqual(expected);
   });
 });

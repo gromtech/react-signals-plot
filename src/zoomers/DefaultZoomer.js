@@ -1,21 +1,21 @@
-import Zoomer from './Zoomer';
+import Zoomer from './Zoomer.js';
 
 class DefaultZoomer extends Zoomer {
   getZoomedByWheel(extent, params) {
     let xLen = extent.x[1] - extent.x[0];
     let yLen = extent.y[1] - extent.y[0];
-    const x0 = (params.x * xLen) + extent.x[0];
-    const y0 = (params.y * yLen) + extent.y[0];
+    const x0 = params.x * xLen + extent.x[0];
+    const y0 = params.y * yLen + extent.y[0];
     xLen *= params.value;
     yLen *= params.value;
 
-    const x1 = x0 - (xLen * params.x);
+    const x1 = x0 - xLen * params.x;
     const x2 = x1 + xLen;
-    const y1 = y0 - (yLen * params.y);
+    const y1 = y0 - yLen * params.y;
     const y2 = y1 + yLen;
     return {
       x: [x1, x2],
-      y: [y1, y2]
+      y: [y1, y2],
     };
   }
 
@@ -25,8 +25,24 @@ class DefaultZoomer extends Zoomer {
       const shifts = params.shifts;
       if (shifts.length === 2) {
         zoomed = {
-          x: this.getAxisBounds(extent.x[0], extent.x[1], shifts[0].x1, shifts[0].x2, shifts[1].x1, shifts[1].x2, 8),
-          y: this.getAxisBounds(extent.y[0], extent.y[1], shifts[0].y1, shifts[0].y2, shifts[1].y1, shifts[1].y2, 8),
+          x: this.getAxisBounds(
+            extent.x[0],
+            extent.x[1],
+            shifts[0].x1,
+            shifts[0].x2,
+            shifts[1].x1,
+            shifts[1].x2,
+            8,
+          ),
+          y: this.getAxisBounds(
+            extent.y[0],
+            extent.y[1],
+            shifts[0].y1,
+            shifts[0].y2,
+            shifts[1].y1,
+            shifts[1].y2,
+            8,
+          ),
         };
       }
     }
@@ -55,14 +71,8 @@ class DefaultZoomer extends Zoomer {
       const lenX = extent.x[1] - extent.x[0];
       const lenY = extent.y[1] - extent.y[0];
       zoomed = {
-        x: [
-          extent.x[0] + lenX * params.rect.minX,
-          extent.x[0] + lenX * params.rect.maxX,
-        ],
-        y: [
-          extent.y[0] + lenY * params.rect.minY,
-          extent.y[0] + lenY * params.rect.maxY,
-        ]
+        x: [extent.x[0] + lenX * params.rect.minX, extent.x[0] + lenX * params.rect.maxX],
+        y: [extent.y[0] + lenY * params.rect.minY, extent.y[0] + lenY * params.rect.maxY],
       };
     }
     return zoomed;

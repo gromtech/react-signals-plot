@@ -1,19 +1,16 @@
-/* eslint-env mocha */
-const chai = require('chai');
-const { compressBlock } = require('../../src/lib/compress');
-
-const assert = chai.assert;
+import { assert, describe, it } from 'vitest';
+import { compressBlock } from '../src/lib/compress.js';
 
 function getSample(x, y) {
   return {
-    x: x,
-    y: y
+    x,
+    y,
   };
 }
 
 describe('compressBlock', () => {
   it('should return input samples if length less or equal 4', () => {
-    const samples = [1, 2, 3, 4].map(value => getSample(value, value));
+    const samples = [1, 2, 3, 4].map((value) => getSample(value, value));
     const data = [];
     for (let i = 0; i <= 4; i++) {
       if (i > 0) {
@@ -25,7 +22,7 @@ describe('compressBlock', () => {
   });
 
   it('should return min and max values of block', () => {
-    const samples = [1, 2, 3, 4, 5].map(value => getSample(value, value));
+    const samples = [1, 2, 3, 4, 5].map((value) => getSample(value, value));
     const res = compressBlock(samples, 0);
     assert.deepEqual(res, [samples[0], samples[3]]);
   });

@@ -3,20 +3,20 @@
 class Zoomer {
   constructor() {
     if (new.target === Zoomer) {
-      throw new TypeError("Cannot create an abstract Zoomer instance.");
+      throw new TypeError('Cannot create an abstract Zoomer instance.');
     }
   }
 
   getZoomedByWheel(extent, params) {
-    throw new TypeError("Abstract method getZoomedByWheel can not be executed.");
+    throw new TypeError('Abstract method getZoomedByWheel can not be executed.');
   }
 
   getZoomedByTouches(extent, params) {
-    throw new TypeError("Abstract method getZoomedByTouches can not be executed.");
+    throw new TypeError('Abstract method getZoomedByTouches can not be executed.');
   }
 
   getZoomedByRect(extent, params) {
-    throw new TypeError("Abstract method getZoomedByRect can not be executed.");
+    throw new TypeError('Abstract method getZoomedByRect can not be executed.');
   }
 
   /**

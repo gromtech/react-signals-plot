@@ -36,16 +36,16 @@ function getMinMax(data, index) {
  * @param {number} data[].y - Y value
  * @param {number} index - First index of block
  */
-function compressBlock(data, index) {
-  let compressed = [];
+export function compressBlock(data, index) {
+  let compressed;
   if (Array.isArray(data)) {
     const len = data.length;
     if (len > 4) {
       compressed = getMinMax(data, index);
       if (compressed.length === 2) {
-        if ((index === 0) && (compressed[0].x > data[0].x)) {
+        if (index === 0 && compressed[0].x > data[0].x) {
           compressed.unshift(data[0]);
-        } else if (((index + 4) >= len) && (compressed[1].x < data[len - 1].x)) {
+        } else if (index + 4 >= len && compressed[1].x < data[len - 1].x) {
           compressed.push(data[len - 1]);
         }
       }
@@ -64,7 +64,7 @@ function compressBlock(data, index) {
  * @param {number} samples[].x - X value
  * @param {number} samples[].y - Y value
  */
-function compressData(samples) {
+export function compressData(samples) {
   let compressed = [];
   if (Array.isArray(samples)) {
     if (samples.length > 4) {
@@ -84,8 +84,3 @@ function compressData(samples) {
   }
   return compressed;
 }
-
-module.exports = {
-  compressBlock: compressBlock,
-  compressData: compressData
-};

@@ -1,81 +1,49 @@
-function getNearestSampleIndex(samples, x, index) {
-  let result = index;
-  if (index > 0) {
-    if (Math.abs(samples[index - 1].x - x) < Math.abs(samples[index].x - x)) {
-      result = index - 1;
-    }
-  }
-  if (index < (samples.length - 1)) {
-    if (Math.abs(samples[index + 1].x - x) < Math.abs(samples[result].x - x)) {
-      result = index + 1;
-    }
-  }
-  return result;
-}
-
 /**
- * Binary search
- * @param {Object[]} samples - Series data
- * @param {number} samples[].x - X value
- * @param {number} samples[].y - Y value
- * @param {number} x - search
- * @return {number} nearest to x sample index
+ * Binary search for the sample nearest to x.
+ * @param {{x: number, y: number}[]} samples - Series data sorted by x
+ * @param {number} x - Value to search for
+ * @return {number} Index of the sample nearest to x
  */
-function binary(samples, x) {
-  let index = 0;
-  if (Array.isArray(samples) && (samples.length > 1)) {
-    let first = 0;
-    let last = samples.length - 1;
-    if (x <= samples[first].x) {
-      index = first;
-    } else if (x >= samples[last].x) {
-      index = last;
+export function binary(samples, x) {
+  if (!Array.isArray(samples) || samples.length === 0) {
+    throw new Error('Samples should be a non-empty array');
+  }
+  const last = samples.length - 1;
+  if (x <= samples[0].x) {
+    return 0;
+  }
+  if (x >= samples[last].x) {
+    return last;
+  }
+  // Find the first sample with sample.x >= x (samples[0].x < x, so the result is >= 1).
+  let low = 0;
+  let high = last;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (samples[middle].x < x) {
+      low = middle + 1;
     } else {
-      let middle = 0;
-      while (first < last) {
-        middle = Math.floor((last + middle) / 2);
-        if (samples[middle].x === x) {
-          first = middle;
-          last = middle;
-        } else if (samples[middle].x < x) {
-          first = middle + 1;
-        } else {
-          last = middle - 1;
-        }
-      }
-      index = getNearestSampleIndex(samples, x, first);
+      high = middle;
     }
-  } else {
-    throw new Error('Samples should be an array');
   }
-  return index;
+  return x - samples[low - 1].x < samples[low].x - x ? low - 1 : low;
 }
 
 /**
- * Get indexes of range which includes x values from x1 to x2
- * @param {Object[]} samples - Series data
- * @param {number} samples[].x - X value
- * @param {number} samples[].y - Y value
- * @param {number} x1 - search
- * @param {number} x2 - search
- * @return {Object} range
+ * Get indexes of the range which includes x values from x1 to x2.
+ * @param {{x: number, y: number}[]} samples - Series data sorted by x
+ * @param {number} x1 - Range start
+ * @param {number} x2 - Range end
+ * @return {{first: number, last: number}} Range
  */
-function range(samples, x1, x2) {
+export function range(samples, x1, x2) {
   let first = binary(samples, x1);
   let last = binary(samples, x2);
-  if ((first > 0) && (samples[first].x > x1)) {
+  if (first > 0 && samples[first].x > x1) {
     first--;
   }
-  if ((last < (samples.length - 1)) && (samples[last].x < x2)) {
+  if (last < samples.length - 1 && samples[last].x < x2) {
     last++;
   }
-  return {
-    first: first,
-    last: last
-  };
+  return { first, last };
 }
-
-module.exports = {
-  binary: binary,
-  range: range
-};

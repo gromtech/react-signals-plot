@@ -1,9 +1,9 @@
-import { compressData } from './lib/compress';
-import search from './lib/search';
+import { compressData } from './lib/compress.js';
+import * as search from './lib/search.js';
 
 function subArray(samples, first, last) {
   let result = samples;
-  if ((first > 0) || (last < (samples.length - 1))) {
+  if (first > 0 || last < samples.length - 1) {
     result = samples.slice(first, last + 1);
   }
   return result;
@@ -16,7 +16,7 @@ class DataSource {
   }
 
   preprocess(data) {
-    if (Array.isArray(data) && (data.length > 0)) {
+    if (Array.isArray(data) && data.length > 0) {
       // eval compressed series
       this.raw = data;
       this.compressed = [data];
@@ -31,24 +31,24 @@ class DataSource {
       let minY = null;
       let maxY = null;
       data.forEach((sample) => {
-        if ((minX === null) || (sample.x < minX)) {
+        if (minX === null || sample.x < minX) {
           minX = sample.x;
         }
-        if ((maxX === null) || (sample.x > maxX)) {
+        if (maxX === null || sample.x > maxX) {
           maxX = sample.x;
         }
-        if ((minY === null) || (sample.y < minY)) {
+        if (minY === null || sample.y < minY) {
           minY = sample.y;
         }
-        if ((maxY === null) || (sample.y > maxY)) {
+        if (maxY === null || sample.y > maxY) {
           maxY = sample.y;
         }
       });
       this.extent = {
-        minX: minX,
-        maxX: maxX,
-        minY: minY,
-        maxY: maxY
+        minX,
+        maxX,
+        minY,
+        maxY,
       };
     } else {
       this.raw = [];
@@ -57,7 +57,7 @@ class DataSource {
         minX: 0,
         maxX: 1,
         minY: 0,
-        maxY: 1
+        maxY: 1,
       };
     }
   }
@@ -65,13 +65,17 @@ class DataSource {
   getExtent() {
     return {
       x: [this.extent.minX, this.extent.maxX],
-      y: [this.extent.minY, this.extent.maxY]
+      y: [this.extent.minY, this.extent.maxY],
     };
   }
 
   getData(min, max) {
     let data = [];
-    if ((!min) || (!max)) {
+    if (this.raw.length === 0) {
+      return data;
+    }
+    // 0 is a valid bound: only a missing bound means "whole series".
+    if (min == null || max == null) {
       for (let i = 0; i < this.compressed.length; i++) {
         const samples = this.compressed[i];
         if (samples.length <= this.samplesLimit) {
@@ -84,7 +88,7 @@ class DataSource {
       let samples = range.last - range.first + 1;
       if (samples > this.samplesLimit) {
         let level = 0;
-        while (((level + 1) < this.compressed.length) && (samples > this.samplesLimit)) {
+        while (level + 1 < this.compressed.length && samples > this.samplesLimit) {
           samples /= 2;
           level++;
         }
