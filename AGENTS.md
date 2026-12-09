@@ -6,7 +6,7 @@ per series are drawn for the visible range.
 
 ## Commands
 
-Node 24.15+ (`.nvmrc`; jsdom needs 24.15).
+Node 26 (`.nvmrc`, read by mise; needs `idiomatic_version_file_enable_tools` to include `node`).
 
 - `npm run check`: lint + Prettier check + tests + library build. Run before committing.
 - `npm test` (Vitest, jsdom), `npm run lint` (ESLint flat config), `npm run format` (Prettier).
