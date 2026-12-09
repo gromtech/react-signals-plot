@@ -1,6 +1,6 @@
 {
   "name": "react-signals-plot",
-  "version": "1.0.0",
+  "version": "1.0.0-beta.1",
   "description": "React component for plotting large signal series with on-the-fly compression, zoom and pan",
   "type": "module",
   "main": "./dist/react-signals-plot.js",
