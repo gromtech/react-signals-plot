@@ -1,6 +1,7 @@
 /.idea
 /*.iml
+/.vscode
 /node_modules
-/build
-/example/dist/index.js
-/example/dist/index.min.js
+/dist
+/example/dist
+/coverage

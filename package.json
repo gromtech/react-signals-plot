@@ -1,75 +1,84 @@
 {
   "name": "react-signals-plot",
-  "version": "0.1.3",
-  "description": "React Signals Plot",
-  "main": "build/ReactSignalsPlot.js",
+  "version": "1.0.0",
+  "description": "React component for plotting large signal series with on-the-fly compression, zoom and pan",
+  "type": "module",
+  "main": "./dist/react-signals-plot.js",
+  "module": "./dist/react-signals-plot.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./dist/react-signals-plot.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "build"
+    "dist",
+    "types"
   ],
+  "sideEffects": false,
   "license": "MIT",
   "homepage": "https://github.com/gromtech/react-signals-plot",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gromtech/react-signals-plot.git"
   },
-  "peerDependencies": {
-    "react": "^16.8.0"
-  },
-  "dependencies": {
-    "d3-axis": "^1.0.12",
-    "d3-scale": "^2.1.2",
-    "d3-scale-chromatic": "^1.3.3",
-    "d3-selection": "^1.3.2",
-    "d3-shape": "^1.2.2",
-    "disable-scroll": "^0.5.1",
-    "prop-types": "^15.7.2",
-    "react": "^16.8.0",
-    "react-dom": "^16.8.0",
-    "underscore": "^1.9.1"
-  },
-  "scripts": {
-    "build": "webpack",
-    "build-example": "webpack --mode production --config webpack.dev.config.js",
-    "dev": "webpack-dev-server --mode development --config webpack.dev.config.js",
-    "lint": "node node_modules/eslint/bin/eslint.js . --ext .jsx,.js",
-    "test": "mocha test/**/*.js --compilers js:@babel/register",
-    "publish-beta": "npm publish --tag next"
-  },
-  "author": "Roman Guseinov <guseinov@gromtech.ru>",
-  "devDependencies": {
-    "@babel/core": "7.1.2",
-    "@babel/preset-env": "7.1.0",
-    "@babel/preset-react": "7.0.0",
-    "@babel/register": "7.0.0",
-    "@material-ui/core": "^4.10.2",
-    "@material-ui/icons": "^4.9.1",
-    "acorn": "^7.3.1",
-    "babel-eslint": "10.0.1",
-    "babel-loader": "8.0.4",
-    "chai": "4.2.0",
-    "chai-roughly": "1.0.0",
-    "css-loader": "2.0.1",
-    "eslint": "5.10.0",
-    "eslint-config-airbnb": "17.1.0",
-    "eslint-import-resolver-webpack": "0.10.1",
-    "eslint-plugin-import": "2.14.0",
-    "eslint-plugin-jsx-a11y": "6.1.2",
-    "eslint-plugin-react": "7.11.1",
-    "mocha": "5.2.0",
-    "node-sass": "^4.14.1",
-    "react-hot-loader": "4.3.11",
-    "sass-loader": "7.1.0",
-    "style-loader": "0.23.1",
-    "webpack": "^4.43.0",
-    "webpack-cli": "^3.3.12",
-    "webpack-dev-server": "^3.11.0"
-  },
   "bugs": {
     "url": "https://github.com/gromtech/react-signals-plot/issues"
   },
-  "directories": {
-    "example": "example",
-    "test": "test"
+  "author": "Roman Guseinov <guseinov@gromtech.ru>",
+  "keywords": [
+    "react",
+    "chart",
+    "plot",
+    "signals",
+    "d3",
+    "time-series"
+  ],
+  "scripts": {
+    "dev": "vite --config example/vite.config.js",
+    "build": "vite build",
+    "build-example": "vite build --config example/vite.config.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm test && npm run build",
+    "prepublishOnly": "npm run check",
+    "publish-beta": "npm publish --tag next"
   },
-  "keywords": []
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "d3-axis": "^3.0.1",
+    "d3-scale": "^4.0.3",
+    "d3-scale-chromatic": "^3.1.1",
+    "d3-selection": "^3.0.1",
+    "d3-shape": "^3.2.1"
+  },
+  "devDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@eslint-react/eslint-plugin": "^5.30.8",
+    "@eslint/js": "^10.0.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
 }
