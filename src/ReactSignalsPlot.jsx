@@ -119,8 +119,8 @@ function ReactSignalsPlot({
   const containerRef = useRef(null);
   const svgRef = useRef(null);
   const { width, height } = useElementSize(containerRef);
-  // useId() returns ':r0:' (React 18) or '«r0»' (React 19.1): keep only characters that are
-  // safe inside url(#...).
+  // useId() returns ':r0:' (React 18 to 19.0), '«r0»' (19.1) or '_r_0_' (19.2+): keep only
+  // characters that are safe inside url(#...).
   const clipId = `signals-plot-clip-${useId().replace(/[^\w-]/g, '')}`;
 
   const datasources = useMemo(() => prepareData(data, samplesLimit), [data, samplesLimit]);
