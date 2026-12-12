@@ -69,6 +69,30 @@ describe('ReactSignalsPlot', () => {
     expect(container.textContent).not.toContain('A');
   });
 
+  it('should clip the lines to the plot area, with a unique clip per chart', () => {
+    const { container } = render(
+      <>
+        <ReactSignalsPlot data={data} />
+        <ReactSignalsPlot data={data} />
+      </>,
+    );
+    const margin = { top: 20, right: 50, bottom: 40, left: 50 };
+    const clipIds = [...container.querySelectorAll('svg')].map((svg) => {
+      const rect = svg.querySelector('clipPath rect');
+      expect(rect.getAttribute('width')).toBe(String(600 - margin.left - margin.right));
+      expect(rect.getAttribute('height')).toBe(String(400 - margin.top - margin.bottom));
+      const clipId = rect.parentElement.getAttribute('id');
+      expect(clipId).toMatch(/^[\w-]+$/);
+      svg.querySelectorAll('path.line').forEach((path) => {
+        expect(path.closest('[clip-path]').getAttribute('clip-path')).toBe(`url(#${clipId})`);
+      });
+      // Axes stay outside the clip.
+      expect(svg.querySelector('.axis').closest('[clip-path]')).toBeNull();
+      return clipId;
+    });
+    expect(new Set(clipIds).size).toBe(2);
+  });
+
   it('should render no lines without data', () => {
     const { container } = render(<ReactSignalsPlot />);
     expect(paths(container)).toHaveLength(0);

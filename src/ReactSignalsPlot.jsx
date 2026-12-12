@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { axisBottom, axisLeft } from 'd3-axis';
 import { scaleLinear } from 'd3-scale';
 import { schemeCategory10 } from 'd3-scale-chromatic';
@@ -119,6 +119,9 @@ function ReactSignalsPlot({
   const containerRef = useRef(null);
   const svgRef = useRef(null);
   const { width, height } = useElementSize(containerRef);
+  // useId() returns ':r0:' (React 18 to 19.0), '«r0»' (19.1) or '_r_0_' (19.2+): keep only
+  // characters that are safe inside url(#...).
+  const clipId = `signals-plot-clip-${useId().replace(/[^\w-]/g, '')}`;
 
   const datasources = useMemo(() => prepareData(data, samplesLimit), [data, samplesLimit]);
   const defaultExtent = useMemo(() => getExtent(datasources), [datasources]);
@@ -207,10 +210,22 @@ function ReactSignalsPlot({
 
     drawAxes(g, x, y, innerWidth, innerHeight, labels);
 
+    // Clip the series to the plot area: getData() returns a sample beyond each edge of the
+    // visible range, and a zoomed Y range can cut through the lines.
+    g.append('defs')
+      .append('clipPath')
+      .attr('id', clipId)
+      .append('rect')
+      .attr('width', Math.max(innerWidth, 0))
+      .attr('height', Math.max(innerHeight, 0));
+
     const line = d3Line()
       .x((d) => x(d.x))
       .y((d) => y(d.y));
-    g.selectAll('.series')
+    g.append('g')
+      .attr('class', 'series-container')
+      .attr('clip-path', `url(#${clipId})`)
+      .selectAll('.series')
       .data(datasources)
       .join('g')
       .attr('class', 'series')
@@ -222,7 +237,7 @@ function ReactSignalsPlot({
         hiddenSignals.has(d.id) ? null : line(d.ds.getData(extent.x[0], extent.x[1])),
       )
       .style('stroke', (d, index) => getColor(index));
-  }, [width, height, extent, datasources, hiddenSignals, labels, margin]);
+  }, [width, height, extent, datasources, hiddenSignals, labels, margin, clipId]);
 
   const panelStyle = {
     position: 'absolute',

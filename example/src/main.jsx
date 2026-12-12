@@ -32,6 +32,7 @@ const theme = createTheme({
 const DATA_SIZES = [1000, 10000, 100000, 1000000];
 const SAMPLES_LIMITS = [100, 500, 1000, 2000];
 const OTHER_LABELS = { x: 'X', y: 'Y' };
+const CURRENT_YEAR = new Date().getFullYear();
 
 function NumberSelect({ id, label, value, options, disabled, onChange }) {
   return (
@@ -150,7 +151,7 @@ function App() {
           interactive
           zoomByRect={zoomByRect}
         />
-        <div style={{ paddingTop: 20 }}>Roman Guseinov, 2020–2026</div>
+        <div style={{ paddingTop: 20 }}>Roman Guseinov, 2020–{CURRENT_YEAR}</div>
       </div>
     </ThemeProvider>
   );

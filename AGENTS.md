@@ -13,6 +13,13 @@ Node 26 (`.nvmrc`, read by mise; needs `idiomatic_version_file_enable_tools` to 
 - `npm run dev`: demo at http://localhost:9001 (add `-- --host` to test touch on a phone).
 - `npm run build`: library into `dist/`; `npm run build-example`: demo into `example/dist/`.
 
+## Git
+
+- Base feature branches on `master` and open pull requests into `master`, even though GitHub's
+  default branch (`origin/HEAD`) is `develop`.
+- Branch name: `fix/<issue>-<short-title>` (e.g. `fix/43-clip-series-to-plot-area`); commit
+  message: `#<issue> <summary>`, with the GitHub issue number.
+
 ## Layout
 
 - `src/index.js`: package entry. `src/ReactSignalsPlot.jsx` is the main component: it draws the
