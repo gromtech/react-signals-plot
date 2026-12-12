@@ -150,7 +150,7 @@ function App() {
           interactive
           zoomByRect={zoomByRect}
         />
-        <div style={{ paddingTop: 20 }}>Roman Guseinov, 2020</div>
+        <div style={{ paddingTop: 20 }}>Roman Guseinov, 2020–2026</div>
       </div>
     </ThemeProvider>
   );
